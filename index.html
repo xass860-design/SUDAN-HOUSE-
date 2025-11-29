@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - Sudan House</title>
+<style>body{font-family:Arial, Helvetica, sans-serif;direction:rtl;padding:18px} table{width:100%;border-collapse:collapse} th,td{padding:8px;border-bottom:1px solid #eee;text-align:right} .btn{background:#128C7E;color:#fff;padding:6px 10px;border-radius:6px;border:none;cursor:pointer}</style>
+</head>
+<body>
+<h2>لوحة تحكم Sudan House</h2>
+<p>تأكد من تشغيل ملف <code>sudan_house_schema.sql</code> في Supabase قبل الاستخدام.</p>
+<div><button onclick="loadNews()" class="btn">جلب الأخبار</button></div>
+<table id="newsTable"><thead><tr><th>العنوان</th><th>تاريخ</th><th>إجراءات</th></tr></thead><tbody></tbody></table>
+<script type="module">
+import {{ supabase }} from '../supabaseClient.js';
+async function loadNews(){ const {{ data }} = await supabase.from('news').select('*').order('created_at',{ascending:false}); const tbody=document.querySelector('#newsTable tbody'); tbody.innerHTML=''; data.forEach(n=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${n.title}</td><td>${new Date(n.created_at).toLocaleString()}</td><td><button class='btn' onclick="alert('عرض: ${n.title}')">عرض</button></td>`; tbody.appendChild(tr); }); }
+window.loadNews=loadNews;
+</script>
+</body>
+</html>
